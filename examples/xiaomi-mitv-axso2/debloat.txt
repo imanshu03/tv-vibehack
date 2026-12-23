@@ -1,0 +1,89 @@
+# Xiaomi MiTV-AXSO2 (codename dangalUHD), Amlogic txlx, 2 GB RAM.
+# Firmware: first written for Android TV 9 (SDK 28, PI.6432). In Dec 2026 the TV was on Android TV 11
+# (SDK 30, RTT0.211201.001.1150). That update re-enabled every disabled app and reinstalled the removed ones.
+# On Android 11, Play Protect rejects the sideloaded launcher with INSTALL_FAILED_VERIFICATION_FAILURE unless
+# someone picks "Install anyway" on the TV. Without that, run `settings put global verifier_verify_adb_installs 0`
+# before the install and `settings delete global verifier_verify_adb_installs` after it.
+# Live TV app: com.android.tv (set it as live_tv_package and hide it in launcher config.xml).
+# Stock launcher: com.google.android.tvlauncher (the default, disabled by build-and-install.sh).
+# Inputs: HDMI 1-3 and AV through com.droidlogic.tvinput. Keep it enabled.
+#
+# Apply:   TV_HOST=<tv ip> tools/disable.sh examples/xiaomi-mitv-axso2/debloat.txt
+# Undo:    TV_HOST=<tv ip> tools/restore.sh examples/xiaomi-mitv-axso2/debloat.txt
+# Everything is DISABLED, not uninstalled. Comment out any line you want to keep.
+#
+# Close to the MiTV-AXSO0 list (same dangal platform). Differences on this firmware:
+# - A second Play auto-install config (xiaomi.amelie) and Sensara, a content guide app.
+# - Mi TV+, free channels with ads, installed by PatchWall. It also registers a TV input.
+# - Many more Play-installed regional streaming apps.
+# - /data is only 4.4 GB and was 98% full, so the launcher install failed with "Requested internal
+#   only, but not enough space". Disabling an app frees no space. `pm trim-caches 64G` freed 230 MB,
+#   which was enough. Afterwards, the disabled apps that aren't system apps (`pm list packages -d -3`,
+#   16 here) were uninstalled with `pm uninstall`, which freed 1.6 GB more. restore.sh can't bring
+#   those back; reinstall them from the Play Store.
+# - Location is off, so on Android 9 the launcher's Wi-Fi pill shows "Wi-Fi", not the network name.
+
+# Xiaomi + Google telemetry
+com.miui.tv.analytics
+com.xiaomi.statistic
+com.google.android.feedback
+com.google.android.tv.bugreportsender
+
+# PatchWall, content rows, sponsored rows
+com.mitv.tvhome.atv
+com.xm.webcontent
+com.xiaomi.floatingframe
+com.google.android.tvrecommendations
+com.google.android.leanbacklauncher.recommendations
+co.sensara.tv.mitv                          # content guide
+android.autoinstalls.config.xioami.dangal   # Play auto-install of partner apps (sic, "xioami")
+android.autoinstalls.config.xiaomi.amelie   # another Play auto-install config
+
+# Xiaomi background services
+# com.xiaomi.mitv.tvmanager                 # "TV Manager" cleaner: kept
+com.xiaomi.mitv.handbook
+com.xiaomi.mitv.updateservice               # firmware updates: re-enable to check for one
+
+# Personal choice: voice assistant (the mic button stops working)
+com.google.android.katniss
+com.google.android.speech.pumpkin
+
+# Personal choice: casting / mirroring
+com.google.android.apps.mediashell          # Chromecast built-in
+com.mitv.milinkservice                      # Mi Cast
+com.xiaomi.mitv.smartshare
+com.xiaomi.wfdsinkhelperservice             # Miracast sink
+
+# Preloaded apps
+com.xiaomi.mimusic2
+com.google.android.play.games
+com.google.android.videos                   # Play Movies & TV
+com.mitv.gallery                            # Mi Gallery; Media Player still opens USB photos
+com.mitv.dream                              # Mi screensaver ("WallPaper" tile); the launcher's Clock replaces it
+com.xiaomi.mitv.mediaexplorer               # Media Explorer, the USB file player
+
+# Personal choice: streaming apps not used
+com.mitv.tvhome.mitvplus                    # Mi TV+
+com.google.android.youtube.tvmusic
+com.graymatrix.did                          # ZEE5
+# com.sonyliv                               # SonyLIV: kept
+com.xiaomitv.sonyliv                        # a second SonyLIV package with no app icon
+com.eros.mitv                               # Eros Now, no app icon
+com.firestick.shemaroome                    # ShemarooMe, no app icon
+com.epic.docubay.miTv                       # DocuBay, no app icon
+com.hungama.movies.tv
+video.laminar.tv.chaupal.android            # Chaupal
+com.ted.android.tv
+com.mxtech.videoplayer.television           # MX Player (Android 11 package)
+com.sand.aircasttv                          # AirDroid Cast
+com.viacom18.tv.voot
+com.jio.media.stb.ondemand                  # JioTV
+tv.airtel.xstream.tvapp
+com.aha.mitv
+com.discoveryplus.tv.android
+com.hungama.movies.xtv
+com.ht.newsindia
+in.stage
+com.plexapp.android
+com.mxtech.videoplayer.ad                   # MX Player
+com.aquiris.horizonchase                    # game
