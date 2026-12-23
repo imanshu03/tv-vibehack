@@ -1,4 +1,9 @@
-# Xiaomi MiTV-AXSO2 (codename dangalUHD), Android TV 9 (SDK 28), firmware PI.6432, Amlogic txlx, 2 GB RAM.
+# Xiaomi MiTV-AXSO2 (codename dangalUHD), Amlogic txlx, 2 GB RAM.
+# Firmware: first written for Android TV 9 (SDK 28, PI.6432). In Dec 2026 the TV was on Android TV 11
+# (SDK 30, RTT0.211201.001.1150). That update re-enabled every disabled app and reinstalled the removed ones.
+# On Android 11, Play Protect rejects the sideloaded launcher with INSTALL_FAILED_VERIFICATION_FAILURE unless
+# someone picks "Install anyway" on the TV. Without that, run `settings put global verifier_verify_adb_installs 0`
+# before the install and `settings delete global verifier_verify_adb_installs` after it.
 # Live TV app: com.android.tv (set it as live_tv_package and hide it in launcher config.xml).
 # Stock launcher: com.google.android.tvlauncher (the default, disabled by build-and-install.sh).
 # Inputs: HDMI 1-3 and AV through com.droidlogic.tvinput. Keep it enabled.
@@ -35,7 +40,7 @@ android.autoinstalls.config.xioami.dangal   # Play auto-install of partner apps 
 android.autoinstalls.config.xiaomi.amelie   # another Play auto-install config
 
 # Xiaomi background services
-com.xiaomi.mitv.tvmanager                   # "TV Manager" cleaner
+# com.xiaomi.mitv.tvmanager                 # "TV Manager" cleaner: kept
 com.xiaomi.mitv.handbook
 com.xiaomi.mitv.updateservice               # firmware updates: re-enable to check for one
 
@@ -55,12 +60,22 @@ com.google.android.play.games
 com.google.android.videos                   # Play Movies & TV
 com.mitv.gallery                            # Mi Gallery; Media Player still opens USB photos
 com.mitv.dream                              # Mi screensaver ("WallPaper" tile); the launcher's Clock replaces it
+com.xiaomi.mitv.mediaexplorer               # Media Explorer, the USB file player
 
 # Personal choice: streaming apps not used
 com.mitv.tvhome.mitvplus                    # Mi TV+
 com.google.android.youtube.tvmusic
 com.graymatrix.did                          # ZEE5
-com.sonyliv
+# com.sonyliv                               # SonyLIV: kept
+com.xiaomitv.sonyliv                        # a second SonyLIV package with no app icon
+com.eros.mitv                               # Eros Now, no app icon
+com.firestick.shemaroome                    # ShemarooMe, no app icon
+com.epic.docubay.miTv                       # DocuBay, no app icon
+com.hungama.movies.tv
+video.laminar.tv.chaupal.android            # Chaupal
+com.ted.android.tv
+com.mxtech.videoplayer.television           # MX Player (Android 11 package)
+com.sand.aircasttv                          # AirDroid Cast
 com.viacom18.tv.voot
 com.jio.media.stb.ondemand                  # JioTV
 tv.airtel.xstream.tvapp
