@@ -21,7 +21,10 @@ android.autoinstalls.config.xioami.dangal   # Play auto-install of partner apps 
 # Xiaomi background services
 com.xiaomi.mitv.tvmanager                   # "TV Manager" cleaner
 com.xiaomi.mitv.handbook
-# com.xiaomi.mitv.updateservice             # firmware updates: kept enabled on this TV
+# Firmware updates. Also updates PatchWall, and that update turned PatchWall back on (Dec 2026).
+# To update the TV: pm enable com.xiaomi.mitv.updateservice, install the update, then run
+# tools/disable.sh with this list again. That also disables anything the update turned back on.
+com.xiaomi.mitv.updateservice
 
 # Personal choice: voice assistant (the mic button stops working)
 com.google.android.katniss
